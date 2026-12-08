@@ -1,0 +1,11 @@
+* text=auto
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ioc text eol=lf
+*.uvprojx text eol=crlf
+*.uvoptx text eol=crlf
+*.bin binary
+*.elf binary
+*.zip binary

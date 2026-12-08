@@ -1,0 +1,4 @@
+[ProjectFiles]
+HeaderPath=../App
+[Groups]
+Application=../App/node.c;../App/modbus.c;../App/transport.c;../App/dht_decode.c;../App/dht11.c;../App/oled.c;

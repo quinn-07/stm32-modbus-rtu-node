@@ -1,0 +1,21 @@
+name: Firmware and host tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run portable regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Install Arm toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi ninja-build
+      - name: Build STM32F103C8 firmware
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=gcc/arm-none-eabi.cmake
+          cmake --build build
+          arm-none-eabi-size build/SensorNode.elf
+          python3 tools/check_image.py build/SensorNode.hex build/SensorNode.bin
